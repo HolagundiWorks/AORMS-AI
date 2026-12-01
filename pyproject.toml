@@ -5,11 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "myna-ai"
 version = "0.1.0"
-description = "Training, evaluation, compression and offline inference infrastructure for the Myna architecture and engineering assistant."
+description = "Training, evaluation, compression and offline inference infrastructure for the AORMS Suite architecture and engineering assistant (AORMS-AI, formerly Myna AI)."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
-authors = [{name = "Myna AI"}]
+authors = [{name = "AORMS-AI contributors"}]
 dependencies = [
     "pydantic>=2.6,<3",
     "PyYAML>=6.0.1",

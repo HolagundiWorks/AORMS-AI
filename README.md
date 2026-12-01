@@ -1,8 +1,14 @@
-# Myna AI
+# AORMS-AI
 
-Training, evaluation, compression and offline inference for a Myna architecture and engineering assistant.
+> **AORMS Suite (2026-12-01).** This repository, **Myna AI** (`osas-ai`) until today, is now **AORMS-AI** (`HolagundiWorks/AORMS-AI`), the
+> model layer of the AORMS Suite's intelligence foundation (ADR-0009 in `HolagundiWorks/AORMS-Hub`, `docs/README.md`). MynaCAD and CoreOps
+> (MynaOps), named below as the tool-call targets, are merged into **AORMS-Works**. Kept on purpose until the tool contract moves to
+> AORMS-Works (roadmap Phase 7): the Python package `myna_ai`, the `myna-*` commands, the system prompt and tool catalogue (they are training
+> data), and stored fields such as `myna_api`, `myna_ai_version` and the `myna-char-tokenizer` file type.
 
-MynaCAD and CoreOps stay in their own applications. This repository trains and serves a model that can propose tool calls. It does not ship a launcher, and it does not write drawings or estimate databases.
+Training, evaluation, compression and offline inference for the AORMS Suite's architecture and engineering assistant.
+
+MynaCAD and CoreOps (now AORMS-Works) stay in their own applications. This repository trains and serves a model that can propose tool calls. It does not ship a launcher, and it does not write drawings or estimate databases.
 
 The default model key is `allenai/Olmo-3-7B-Instruct` (`Olmo3ForCausalLM`, Apache 2.0). A `smoke-tiny` GPT-2 is included so the pipeline can be tested without downloading a 7B checkpoint. A passing smoke run is not evidence that the 7B model was trained.
 
@@ -107,7 +113,7 @@ A model is not promoted when a critical quantity, revision, geometry or engineer
 
 ## Inference boundary
 
-Application code should validate tool calls and authorise anything that changes a project. Numerical quantities, code checks and approval transitions belong to deterministic Myna services. The tool catalog is an example schema (`verified: false`), not a confirmed MynaCAD or CoreOps API.
+Application code should validate tool calls and authorise anything that changes a project. Numerical quantities, code checks and approval transitions belong to deterministic AORMS services. The tool catalog is an example schema (`verified: false`), not a confirmed MynaCAD or CoreOps API.
 
 ## Licence
 

@@ -43,7 +43,7 @@ python scripts/export.py --checkpoint outputs/smoke-tiny/checkpoint-12 --output 
 
 ## Application integration
 
-MynaCAD and CoreOps should talk to `LocalInferenceClient` or an equivalent boundary:
+AORMS-Works (MynaCAD and CoreOps) should talk to `LocalInferenceClient` or an equivalent boundary:
 
 1. The application builds the user message and the project context.
 2. The client returns tool calls.
