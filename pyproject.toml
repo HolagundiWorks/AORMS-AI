@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "myna-ai"
+name = "aorms-ai"
 version = "0.1.0"
-description = "Training, evaluation, compression and offline inference infrastructure for the AORMS Suite architecture and engineering assistant (AORMS-AI, formerly Myna AI)."
+description = "Training, evaluation, compression and offline inference infrastructure for the AORMS Suite architecture and engineering assistant."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
@@ -42,18 +42,18 @@ dev = [
 ]
 
 [project.scripts]
-myna-inspect-dataset = "myna_ai.cli:inspect_dataset"
-myna-prepare-dataset = "myna_ai.cli:prepare_dataset"
-myna-train = "myna_ai.cli:train"
-myna-evaluate = "myna_ai.cli:evaluate"
-myna-export = "myna_ai.cli:export"
-myna-benchmark = "myna_ai.cli:benchmark"
+aorms-inspect-dataset = "aorms_ai.cli:inspect_dataset"
+aorms-prepare-dataset = "aorms_ai.cli:prepare_dataset"
+aorms-train = "aorms_ai.cli:train"
+aorms-evaluate = "aorms_ai.cli:evaluate"
+aorms-export = "aorms_ai.cli:export"
+aorms-benchmark = "aorms_ai.cli:benchmark"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-myna_ai = ["py.typed"]
+aorms_ai = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -64,4 +64,4 @@ markers = [
 addopts = "-q"
 
 [tool.coverage.run]
-source = ["myna_ai"]
+source = ["aorms_ai"]

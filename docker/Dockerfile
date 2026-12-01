@@ -7,15 +7,15 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
-WORKDIR /opt/myna-ai
+WORKDIR /opt/aorms-ai
 
-RUN useradd --create-home --uid 1000 myna
-COPY --chown=myna:myna . /opt/myna-ai
+RUN useradd --create-home --uid 1000 aorms
+COPY --chown=aorms:aorms . /opt/aorms-ai
 
 RUN pip install --no-cache-dir -e ".[train]" \
-    && chown -R myna:myna /opt/myna-ai
+    && chown -R aorms:aorms /opt/aorms-ai
 
-USER myna
+USER aorms
 
 # QLoRA additionally needs bitsandbytes, which is not installed here because
 # the quant extra is CUDA-specific. Install it in the image build once the

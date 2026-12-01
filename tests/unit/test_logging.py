@@ -1,4 +1,4 @@
-from myna_ai.common.logging import redact
+from aorms_ai.common.logging import redact
 
 
 def test_redact_hides_token(monkeypatch) -> None:

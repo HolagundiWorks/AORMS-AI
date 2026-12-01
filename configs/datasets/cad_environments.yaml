@@ -35,5 +35,5 @@ index_columns:
   - output_files_url
 notes:
   - Interaction events are desktop UI traces.
-  - Do not map them to MynaCAD commands.
+  - Do not map them to AORMS-Works commands.
   - The Hub card reports about 152 GB. The workflow index parquet is about 40 KB.

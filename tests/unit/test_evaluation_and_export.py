@@ -1,18 +1,18 @@
 from pathlib import Path
 
-from myna_ai.evaluation.runner import (
+from aorms_ai.evaluation.runner import (
     compare_reports,
     evaluate_generator,
     faulty_generator,
     reference_generator,
     write_report,
 )
-from myna_ai.export.gguf import assess_gguf
-from myna_ai.export.manifest import export_adapter_directory, verify_manifest
-from myna_ai.models.registry import require_model
-from myna_ai.training.config import should_early_stop
-from myna_ai.training.hardware import assert_training_device
-from myna_ai.common.errors import GpuRequiredError
+from aorms_ai.export.gguf import assess_gguf
+from aorms_ai.export.manifest import export_adapter_directory, verify_manifest
+from aorms_ai.models.registry import require_model
+from aorms_ai.training.config import should_early_stop
+from aorms_ai.training.hardware import assert_training_device
+from aorms_ai.common.errors import GpuRequiredError
 import pytest
 
 
@@ -54,7 +54,7 @@ def test_manifest_round_trip(tmp_path: Path) -> None:
 
 def test_cpu_refusal_for_olmo_and_early_stopping() -> None:
     spec = require_model("olmo3-7b-instruct")
-    from myna_ai.training.config import TrainingConfig
+    from aorms_ai.training.config import TrainingConfig
 
     config = TrainingConfig(
         model_key="olmo3-7b-instruct",

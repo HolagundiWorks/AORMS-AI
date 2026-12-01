@@ -4,7 +4,7 @@
 
 - A PEFT adapter directory plus `manifest.json` (checksums and metadata).
 - A local base-model directory produced by `scripts/download_model.py --execute`.
-- The Python client in `myna_ai.inference`, which loads local files and does not need the training machine.
+- The Python client in `aorms_ai.inference`, which loads local files and does not need the training machine.
 
 GGUF is a documented target, not an artifact this repository has produced. llama.cpp has registered `Olmo3ForCausalLM` since build b7120 and stores it under the `olmo2` architecture label, including the sliding-window pattern. Public quantisations of `allenai/Olmo-3-7B-Instruct` exist. `assess_gguf` reports `conversion_executed: false` until `convert_hf_to_gguf.py` is actually run. Training-time NF4 QLoRA is not that file.
 
@@ -43,7 +43,7 @@ python scripts/export.py --checkpoint outputs/smoke-tiny/checkpoint-12 --output 
 
 ## Application integration
 
-AORMS-Works (MynaCAD and CoreOps) should talk to `LocalInferenceClient` or an equivalent boundary:
+AORMS-Works should talk to `LocalInferenceClient` or an equivalent boundary:
 
 1. The application builds the user message and the project context.
 2. The client returns tool calls.

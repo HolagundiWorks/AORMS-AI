@@ -1,9 +1,9 @@
 # Full-precision LoRA. Needs more memory than QLoRA. The device check uses
 # min_vram_gb_lora from the model registry (28 GB) and still refuses CPU.
 model_key: olmo3-7b-instruct
-train_path: ${MYNA_TRAIN_PATH}
-validation_path: ${MYNA_VALIDATION_PATH}
-output_dir: ${MYNA_OUTPUT_DIR}
+train_path: ${AORMS_TRAIN_PATH}
+validation_path: ${AORMS_VALIDATION_PATH}
+output_dir: ${AORMS_OUTPUT_DIR}
 method: lora
 max_seq_length: 2048
 lora_r: 16

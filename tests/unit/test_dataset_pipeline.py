@@ -3,13 +3,13 @@ from pathlib import Path
 
 import pytest
 
-from myna_ai.common.errors import DatasetLicenceError
-from myna_ai.datasets.cad_environments import INDEX_COLUMNS, CadEnvironmentsAdapter
-from myna_ai.datasets.dedup import drop_exact_duplicates
-from myna_ai.datasets.events import summarise_events
-from myna_ai.datasets.prepare import prepare_dataset
-from myna_ai.datasets.split import apply_splits, assign_split
-from myna_ai.evaluation.cases import heldout_cases
+from aorms_ai.common.errors import DatasetLicenceError
+from aorms_ai.datasets.cad_environments import INDEX_COLUMNS, CadEnvironmentsAdapter
+from aorms_ai.datasets.dedup import drop_exact_duplicates
+from aorms_ai.datasets.events import summarise_events
+from aorms_ai.datasets.prepare import prepare_dataset
+from aorms_ai.datasets.split import apply_splits, assign_split
+from aorms_ai.evaluation.cases import heldout_cases
 
 FIXTURE = Path("tests/fixtures/cad")
 
@@ -36,7 +36,7 @@ def test_cad_adapter_filters_software_and_withholds_clicks() -> None:
     assert "do-not-train-on-this" not in text
     assert "Clicked at coordinates" not in text
     assistant = records[0]["messages"][-1]["content"]
-    assert "myna_api" in assistant
+    assert "aorms_api" in assistant
     assert "null" in assistant
     assert records[0]["api_status"] == "example_schema"
     assert records[0]["source"]["licence"] == "cc-by-nc-4.0"

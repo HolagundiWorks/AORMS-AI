@@ -3,10 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from myna_ai.common.errors import AuthorisationError, CancelledError
-from myna_ai.inference.client import InferenceRequest, LocalInferenceClient, ScriptedRuntime
-from myna_ai.inference.parser import parse_tool_calls
-from myna_ai.tools.mock_executor import Authorisation, MockToolExecutor, ProjectState
+from aorms_ai.common.errors import AuthorisationError, CancelledError
+from aorms_ai.inference.client import InferenceRequest, LocalInferenceClient, ScriptedRuntime
+from aorms_ai.inference.parser import parse_tool_calls
+from aorms_ai.tools.mock_executor import Authorisation, MockToolExecutor, ProjectState
 
 
 def test_parser_reads_olmo_function_calls() -> None:

@@ -2,8 +2,8 @@
 # Prepare a GPU host. This script does not create a cloud account or start billing.
 set -euo pipefail
 
-if [[ -z "${MYNA_OUTPUT_DIR:-}" ]]; then
-  echo "Set MYNA_OUTPUT_DIR to a persistent disk path before training." >&2
+if [[ -z "${AORMS_OUTPUT_DIR:-}" ]]; then
+  echo "Set AORMS_OUTPUT_DIR to a persistent disk path before training." >&2
   exit 1
 fi
 
@@ -20,7 +20,7 @@ else:
     raise SystemExit("No CUDA device is visible. Do not start 7B training.")
 PY
 
-mkdir -p "${MYNA_OUTPUT_DIR}"
+mkdir -p "${AORMS_OUTPUT_DIR}"
 echo "Install bitsandbytes separately if QLoRA import fails: pip install -e '.[quant]'"
-echo "Download weights with: python scripts/download_model.py --execute --destination \"\${MYNA_MODEL_DIR}\""
+echo "Download weights with: python scripts/download_model.py --execute --destination \"\${AORMS_MODEL_DIR}\""
 echo "Then stop the instance if you are not ready to train. See docs/cloud-training.md."

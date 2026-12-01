@@ -12,15 +12,15 @@ def test_smoke_train_eval_export_and_mock_tool(tmp_path: Path) -> None:
     pytest.importorskip("transformers")
     pytest.importorskip("peft")
     pytest.importorskip("safetensors")
-    from myna_ai.compression.prune import assess_olmo3_pruning, build_tiny_olmo_mlp, prune_mlp_module
-    from myna_ai.compression.quantize import dynamic_int8_size_report
-    from myna_ai.datasets.prepare import prepare_dataset
-    from myna_ai.export.manifest import export_adapter_directory, verify_manifest
-    from myna_ai.inference.client import InferenceRequest, LocalInferenceClient, ScriptedRuntime
-    from myna_ai.inference.local_runtime import LocalTransformersRuntime
-    from myna_ai.tools.mock_executor import Authorisation, ProjectState
-    from myna_ai.training.config import TrainingConfig
-    from myna_ai.training.loop import run_training
+    from aorms_ai.compression.prune import assess_olmo3_pruning, build_tiny_olmo_mlp, prune_mlp_module
+    from aorms_ai.compression.quantize import dynamic_int8_size_report
+    from aorms_ai.datasets.prepare import prepare_dataset
+    from aorms_ai.export.manifest import export_adapter_directory, verify_manifest
+    from aorms_ai.inference.client import InferenceRequest, LocalInferenceClient, ScriptedRuntime
+    from aorms_ai.inference.local_runtime import LocalTransformersRuntime
+    from aorms_ai.tools.mock_executor import Authorisation, ProjectState
+    from aorms_ai.training.config import TrainingConfig
+    from aorms_ai.training.loop import run_training
 
     data_dir = tmp_path / "data"
     prepare_dataset(
@@ -128,8 +128,8 @@ def test_transformers_registers_olmo3_and_trl_config_builds() -> None:
     pytest.importorskip("trl")
     from transformers.models.olmo3.configuration_olmo3 import Olmo3Config
 
-    from myna_ai.training.config import TrainingConfig
-    from myna_ai.training.trl_backend import build_sft_config
+    from aorms_ai.training.config import TrainingConfig
+    from aorms_ai.training.trl_backend import build_sft_config
 
     assert Olmo3Config().model_type == "olmo3"
     config = TrainingConfig(

@@ -1,6 +1,6 @@
 # Architecture
 
-AORMS-AI (formerly Myna AI) is a Python package for dataset preparation, LoRA and QLoRA fine-tuning, evaluation, compression experiments, export and offline inference. It does not contain MynaCAD or CoreOps (now AORMS-Works). Myna Launcher is not part of this repository.
+AORMS-AI is a Python package for dataset preparation, LoRA and QLoRA fine-tuning, evaluation, compression experiments, export and offline inference. It does not contain AORMS-Works. AORMS Launcher is not part of this repository.
 
 ## Model selection
 

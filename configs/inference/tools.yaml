@@ -1,9 +1,9 @@
 # Proposed tool contracts for training, evaluation and the mock executor.
-# verified_against_myna_application must stay false until MynaCAD or CoreOps
+# verified_against_aorms_application must stay false until AORMS-Works
 # publishes a checked API. Do not point these names at live project files.
 
 namespace_status: proposed_example
-verified_against_myna_application: false
+verified_against_aorms_application: false
 tools:
   - name: cad.select_entities
     namespace: cad

@@ -1,6 +1,6 @@
-from myna_ai.common.config import load_yaml, repo_root
-from myna_ai.models.chat import render_olmo3_chat
-from myna_ai.models.registry import load_registry
+from aorms_ai.common.config import load_yaml, repo_root
+from aorms_ai.models.chat import render_olmo3_chat
+from aorms_ai.models.registry import load_registry
 
 
 def test_training_configs_parse() -> None:
