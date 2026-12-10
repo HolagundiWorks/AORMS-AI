@@ -3,6 +3,8 @@
 AORMS-AI is the model layer of the AORMS Suite (`HolagundiWorks/AORMS-AI`; suite plan and ADR-0009 in `HolagundiWorks/AORMS-Hub`,
 `docs/README.md`).
 
+See the [AORMS Suite naming standards](https://github.com/HolagundiWorks/AORMS-Hub/blob/main/docs/ecosystem/BRANDING-STANDARDS.md) for current product and service names.
+
 Training, evaluation, compression and offline inference for the AORMS Suite's architecture and engineering assistant.
 
 AORMS-Works stays its own application. This repository trains and serves a model that can propose tool calls. It does not ship a launcher, and it does not write drawings or estimate databases.
