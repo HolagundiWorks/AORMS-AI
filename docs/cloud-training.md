@@ -20,16 +20,16 @@ If CUDA is missing, or free memory is below the registry threshold, training rai
 ## One-time setup on the GPU host
 
 ```bash
-export MYNA_OUTPUT_DIR=/persistent/myna/outputs
-export MYNA_MODEL_DIR=/persistent/myna/models/olmo3-7b-instruct
-export MYNA_TRAIN_PATH=/persistent/myna/train.jsonl
-export MYNA_VALIDATION_PATH=/persistent/myna/validation.jsonl
+export AORMS_OUTPUT_DIR=/persistent/aorms/outputs
+export AORMS_MODEL_DIR=/persistent/aorms/models/olmo3-7b-instruct
+export AORMS_TRAIN_PATH=/persistent/aorms/train.jsonl
+export AORMS_VALIDATION_PATH=/persistent/aorms/validation.jsonl
 # optional, for higher Hub rate limits; never commit this
 export HF_TOKEN=...
 
 bash scripts/cloud/setup.sh
-python scripts/download_model.py --model-key olmo3-7b-instruct --destination "$MYNA_MODEL_DIR"
-python scripts/download_model.py --execute --model-key olmo3-7b-instruct --destination "$MYNA_MODEL_DIR"
+python scripts/download_model.py --model-key olmo3-7b-instruct --destination "$AORMS_MODEL_DIR"
+python scripts/download_model.py --execute --model-key olmo3-7b-instruct --destination "$AORMS_MODEL_DIR"
 ```
 
 QLoRA also needs bitsandbytes:
@@ -38,7 +38,7 @@ QLoRA also needs bitsandbytes:
 python -m pip install -e ".[quant]"
 ```
 
-Edit the training YAML so `model_path` points at `$MYNA_MODEL_DIR`, or pass a local snapshot. `local_files_only` stays true so a missing download fails closed.
+Edit the training YAML so `model_path` points at `$AORMS_MODEL_DIR`, or pass a local snapshot. `local_files_only` stays true so a missing download fails closed.
 
 ## Launch
 
@@ -51,10 +51,10 @@ Resume, using the absolute step count:
 ```bash
 python scripts/train.py \
   --config configs/training/olmo3_7b_qlora.yaml \
-  --resume-from-checkpoint "$MYNA_OUTPUT_DIR/checkpoint-50"
+  --resume-from-checkpoint "$AORMS_OUTPUT_DIR/checkpoint-50"
 ```
 
-Checkpoints land in `MYNA_OUTPUT_DIR`. Copy the adapter directory off the GPU disk before you terminate the machine. The original base weights stay in the model directory for rollback.
+Checkpoints land in `AORMS_OUTPUT_DIR`. Copy the adapter directory off the GPU disk before you terminate the machine. The original base weights stay in the model directory for rollback.
 
 TRL, if you want that backend instead of the native loop:
 

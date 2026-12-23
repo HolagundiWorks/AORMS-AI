@@ -2,17 +2,17 @@ from pathlib import Path
 
 import pytest
 
-from myna_ai.common.errors import ExportError, GpuRequiredError, InferenceError
-from myna_ai.common.io import read_json, write_json
-from myna_ai.compression.recovery import launch_recovery_finetune, plan_recovery_finetune
-from myna_ai.evaluation.matrix import build_comparison_matrix, write_matrix
-from myna_ai.evaluation.runner import evaluate_generator, reference_generator, write_report
-from myna_ai.export.full_precision import export_full_precision
-from myna_ai.export.gguf import convert_to_gguf
-from myna_ai.export.manifest import verify_manifest
-from myna_ai.export.merge import merge_adapter_checkpoint
-from myna_ai.inference.local_runtime import LocalTransformersRuntime
-from myna_ai.models.registry import require_model
+from aorms_ai.common.errors import ExportError, GpuRequiredError, InferenceError
+from aorms_ai.common.io import read_json, write_json
+from aorms_ai.compression.recovery import launch_recovery_finetune, plan_recovery_finetune
+from aorms_ai.evaluation.matrix import build_comparison_matrix, write_matrix
+from aorms_ai.evaluation.runner import evaluate_generator, reference_generator, write_report
+from aorms_ai.export.full_precision import export_full_precision
+from aorms_ai.export.gguf import convert_to_gguf
+from aorms_ai.export.manifest import verify_manifest
+from aorms_ai.export.merge import merge_adapter_checkpoint
+from aorms_ai.inference.local_runtime import LocalTransformersRuntime
+from aorms_ai.models.registry import require_model
 
 
 def test_full_precision_export_skips_optimizer(tmp_path: Path) -> None:
@@ -157,8 +157,8 @@ def test_merged_directory_without_weights_is_not_downloaded(tmp_path: Path) -> N
 
 
 def test_trl_olmo_refuses_cpu(tmp_path: Path) -> None:
-    from myna_ai.training.config import TrainingConfig
-    from myna_ai.training.loop import run_training
+    from aorms_ai.training.config import TrainingConfig
+    from aorms_ai.training.loop import run_training
 
     config = TrainingConfig(
         model_key="olmo3-7b-instruct",

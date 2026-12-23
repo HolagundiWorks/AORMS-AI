@@ -15,13 +15,13 @@ def test_smoke_adapter_merges_to_full_precision(tmp_path: Path) -> None:
     import torch
     from safetensors.torch import load_file, save_file
 
-    from myna_ai.common.io import write_json
-    from myna_ai.export.manifest import verify_manifest
-    from myna_ai.export.merge import merge_adapter_checkpoint
-    from myna_ai.models.registry import require_model
-    from myna_ai.training.config import TrainingConfig
-    from myna_ai.training.loop import _load_model
-    from myna_ai.training.tokenizer import CharTokenizer
+    from aorms_ai.common.io import write_json
+    from aorms_ai.export.manifest import verify_manifest
+    from aorms_ai.export.merge import merge_adapter_checkpoint
+    from aorms_ai.models.registry import require_model
+    from aorms_ai.training.config import TrainingConfig
+    from aorms_ai.training.loop import _load_model
+    from aorms_ai.training.tokenizer import CharTokenizer
 
     tokenizer = CharTokenizer()
     config = TrainingConfig(
@@ -64,7 +64,7 @@ def test_smoke_adapter_merges_to_full_precision(tmp_path: Path) -> None:
     logits = merged(input_ids=torch.ones(1, 4, dtype=torch.long)).logits
     assert torch.isfinite(logits).all()
 
-    from myna_ai.inference.local_runtime import LocalTransformersRuntime
+    from aorms_ai.inference.local_runtime import LocalTransformersRuntime
 
     runtime = LocalTransformersRuntime(tmp_path / "merged")
     text = runtime.generate("Grid ", max_new_tokens=2, cancel=None, timeout_s=30)
@@ -81,8 +81,8 @@ def test_pruned_mlp_recovery_trains_a_copy(tmp_path: Path) -> None:
     pytest.importorskip("torch")
     import torch
 
-    from myna_ai.compression.prune import build_tiny_olmo_mlp, prune_mlp_module
-    from myna_ai.compression.recovery import recover_pruned_mlp
+    from aorms_ai.compression.prune import build_tiny_olmo_mlp, prune_mlp_module
+    from aorms_ai.compression.recovery import recover_pruned_mlp
 
     torch.manual_seed(0)
     original = build_tiny_olmo_mlp()
@@ -105,10 +105,10 @@ def test_recovery_launch_resumes_smoke_training(tmp_path: Path) -> None:
     pytest.importorskip("torch")
     pytest.importorskip("transformers")
     pytest.importorskip("peft")
-    from myna_ai.compression.recovery import launch_recovery_finetune
-    from myna_ai.datasets.prepare import prepare_dataset
-    from myna_ai.training.config import TrainingConfig
-    from myna_ai.training.loop import run_training
+    from aorms_ai.compression.recovery import launch_recovery_finetune
+    from aorms_ai.datasets.prepare import prepare_dataset
+    from aorms_ai.training.config import TrainingConfig
+    from aorms_ai.training.loop import run_training
 
     data_dir = tmp_path / "data"
     prepare_dataset(
@@ -196,9 +196,9 @@ def test_recovery_launch_resumes_smoke_training(tmp_path: Path) -> None:
 def test_trl_smoke_runs_one_step_without_downloading_olmo(tmp_path: Path) -> None:
     pytest.importorskip("trl")
     pytest.importorskip("datasets")
-    from myna_ai.datasets.prepare import prepare_dataset
-    from myna_ai.training.config import TrainingConfig
-    from myna_ai.training.loop import run_training
+    from aorms_ai.datasets.prepare import prepare_dataset
+    from aorms_ai.training.config import TrainingConfig
+    from aorms_ai.training.loop import run_training
 
     data_dir = tmp_path / "data"
     prepare_dataset(

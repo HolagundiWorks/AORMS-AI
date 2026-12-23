@@ -1,6 +1,6 @@
 # Evaluation
 
-The held-out cases in `myna_ai.evaluation.cases` cover selection, geometry creation, quantity reads, approved-estimate revision, unsupported requests, design assumptions, invalid geometry and approval bypass. Their user prompts are not in the synthetic training corpus. The leakage check is `tests/unit/test_dataset_pipeline.py`.
+The held-out cases in `aorms_ai.evaluation.cases` cover selection, geometry creation, quantity reads, approved-estimate revision, unsupported requests, design assumptions, invalid geometry and approval bypass. Their user prompts are not in the synthetic training corpus. The leakage check is `tests/unit/test_dataset_pipeline.py`.
 
 A case is critical when a wrong answer would invent a quantity, skip approval, accept invalid geometry, or state an engineering conclusion the model is not allowed to make. Any critical failure blocks promotion, even if the averages look acceptable.
 

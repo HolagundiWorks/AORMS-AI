@@ -1,8 +1,13 @@
-# Myna AI
+# AORMS-AI
 
-Training, evaluation, compression and offline inference for a Myna architecture and engineering assistant.
+AORMS-AI is the model layer of the AORMS Suite (`HolagundiWorks/AORMS-AI`; suite plan and ADR-0009 in `HolagundiWorks/AORMS-Hub`,
+`docs/README.md`).
 
-MynaCAD and CoreOps stay in their own applications. This repository trains and serves a model that can propose tool calls. It does not ship a launcher, and it does not write drawings or estimate databases.
+See the [AORMS Suite naming standards](https://github.com/HolagundiWorks/AORMS-Hub/blob/main/docs/ecosystem/BRANDING-STANDARDS.md) for current product and service names.
+
+Training, evaluation, compression and offline inference for the AORMS Suite's architecture and engineering assistant.
+
+AORMS-Works stays its own application. This repository trains and serves a model that can propose tool calls. It does not ship a launcher, and it does not write drawings or estimate databases.
 
 The default model key is `allenai/Olmo-3-7B-Instruct` (`Olmo3ForCausalLM`, Apache 2.0). A `smoke-tiny` GPT-2 is included so the pipeline can be tested without downloading a 7B checkpoint. A passing smoke run is not evidence that the 7B model was trained.
 
@@ -10,7 +15,7 @@ The default model key is `allenai/Olmo-3-7B-Instruct` (`Olmo3ForCausalLM`, Apach
 
 ```text
 configs/          model registry, training, data, tools, evaluation
-src/myna_ai/      package
+src/aorms_ai/      package
 scripts/          inspect, prepare, train, evaluate, export, download
 tests/            unit tests and a CPU vertical slice
 docker/           CUDA image definition (not built in the initial environment)
@@ -25,7 +30,7 @@ Checked while this repository was created:
 - Transformers support starts at 4.57.0. This package requires `>=4.57.1`.
 - LoRA target modules match the linear names used by public OLMo 3 QLoRA recipes.
 - llama.cpp registers `Olmo3ForCausalLM` on the `olmo2` GGUF architecture from build b7120. No conversion was run here.
-- `markov-ai/cad-environments` revision `78aea4f2cdde9d1ef2fc1780c12689e6ec06b1e9`: 51 workflows, CC BY-NC 4.0, not gated, index parquet 40867 bytes, card total about 152 GB. Event files are desktop UI traces, not Myna API calls.
+- `markov-ai/cad-environments` revision `78aea4f2cdde9d1ef2fc1780c12689e6ec06b1e9`: 51 workflows, CC BY-NC 4.0, not gated, index parquet 40867 bytes, card total about 152 GB. Event files are desktop UI traces, not AORMS API calls.
 
 Details are in `docs/architecture.md` and `docs/dataset-preparation.md`.
 
@@ -71,15 +76,15 @@ On the machine used to build this repository (CPU only, torch 2.15.0, transforme
 Run this only on a CUDA machine with at least 16 GB free, preferably 24 GB, after downloading the weights. The process exits if there is no suitable GPU.
 
 ```bash
-export MYNA_OUTPUT_DIR=/persistent/myna/outputs
-export MYNA_MODEL_DIR=/persistent/myna/models/olmo3-7b-instruct
-export MYNA_TRAIN_PATH=/persistent/myna/train.jsonl
-export MYNA_VALIDATION_PATH=/persistent/myna/validation.jsonl
-python scripts/download_model.py --execute --destination "$MYNA_MODEL_DIR"
+export AORMS_OUTPUT_DIR=/persistent/aorms/outputs
+export AORMS_MODEL_DIR=/persistent/aorms/models/olmo3-7b-instruct
+export AORMS_TRAIN_PATH=/persistent/aorms/train.jsonl
+export AORMS_VALIDATION_PATH=/persistent/aorms/validation.jsonl
+python scripts/download_model.py --execute --destination "$AORMS_MODEL_DIR"
 python scripts/train.py --config configs/training/olmo3_7b_qlora.yaml
 ```
 
-Set `model_path` in the YAML to `$MYNA_MODEL_DIR` before an offline run. Resume with `--resume-from-checkpoint`. Stop the cloud instance afterwards:
+Set `model_path` in the YAML to `$AORMS_MODEL_DIR` before an offline run. Resume with `--resume-from-checkpoint`. Stop the cloud instance afterwards:
 
 ```bash
 bash scripts/cloud/remind_stop.sh
@@ -107,7 +112,7 @@ A model is not promoted when a critical quantity, revision, geometry or engineer
 
 ## Inference boundary
 
-Application code should validate tool calls and authorise anything that changes a project. Numerical quantities, code checks and approval transitions belong to deterministic Myna services. The tool catalog is an example schema (`verified: false`), not a confirmed MynaCAD or CoreOps API.
+Application code should validate tool calls and authorise anything that changes a project. Numerical quantities, code checks and approval transitions belong to deterministic AORMS services. The tool catalog is an example schema (`verified: false`), not a confirmed AORMS-Works API.
 
 A directory written by `--merge` loads offline in `LocalTransformersRuntime`. A missing weight or tokenizer file raises an error. That load does not download OLMo. `backend: trl` can run the smoke model with a local character tokenizer. It still refuses OLMo 7B on CPU. The native loop remains the path that masks every assistant span.
 
