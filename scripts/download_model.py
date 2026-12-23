@@ -11,8 +11,8 @@ import json
 import os
 from pathlib import Path
 
-from myna_ai.common.logging import configure_logging, redact
-from myna_ai.models.registry import require_model
+from aorms_ai.common.logging import configure_logging, redact
+from aorms_ai.models.registry import require_model
 
 
 def plan(model_key: str, destination: Path) -> dict:

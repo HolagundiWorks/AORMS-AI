@@ -22,13 +22,13 @@ One small STAAD.Pro workflow was opened to confirm file shapes, not to commit it
 - `narration.json` has `annotations` (`start_s`, `end_s`, `action`, `intent`, `app`, `details`) and `summary`.
 - `events.json` is JSONL. Types include `mouse_move`, `click`, `key`, `clipboard` and window events. Those are desktop traces.
 
-The adapter does not download video, `input_files` or `output_files`. It counts event types and drops coordinates, key characters, selected text and clipboard payloads. Narration `details` are withheld from the prompt because they describe clicks. `myna_api` on every derived operation is null.
+The adapter does not download video, `input_files` or `output_files`. It counts event types and drops coordinates, key characters, selected text and clipboard payloads. Narration `details` are withheld from the prompt because they describe clicks. `aorms_api` on every derived operation is null.
 
-CC BY-NC 4.0 is not a licence to train a commercial Myna product. `prepare_dataset` refuses `commercial_use=true` for this source. Research use must set `commercial_use=false` and `acknowledge_noncommercial_licence=true`.
+CC BY-NC 4.0 is not a licence to train a commercial AORMS product. `prepare_dataset` refuses `commercial_use=true` for this source. Research use must set `commercial_use=false` and `acknowledge_noncommercial_licence=true`.
 
 ## Synthetic corpus
 
-`myna_ai.datasets.synthetic` holds original conversations for tests and for the CPU smoke run. Held-out prompts live in `myna_ai.evaluation.cases` and are checked for leakage after a split.
+`aorms_ai.datasets.synthetic` holds original conversations for tests and for the CPU smoke run. Held-out prompts live in `aorms_ai.evaluation.cases` and are checked for leakage after a split.
 
 ## Parametric instructions
 

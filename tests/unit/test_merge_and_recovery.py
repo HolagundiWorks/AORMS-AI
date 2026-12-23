@@ -15,13 +15,13 @@ def test_smoke_adapter_merges_to_full_precision(tmp_path: Path) -> None:
     import torch
     from safetensors.torch import load_file, save_file
 
-    from myna_ai.common.io import write_json
-    from myna_ai.export.manifest import verify_manifest
-    from myna_ai.export.merge import merge_adapter_checkpoint
-    from myna_ai.models.registry import require_model
-    from myna_ai.training.config import TrainingConfig
-    from myna_ai.training.loop import _load_model
-    from myna_ai.training.tokenizer import CharTokenizer
+    from aorms_ai.common.io import write_json
+    from aorms_ai.export.manifest import verify_manifest
+    from aorms_ai.export.merge import merge_adapter_checkpoint
+    from aorms_ai.models.registry import require_model
+    from aorms_ai.training.config import TrainingConfig
+    from aorms_ai.training.loop import _load_model
+    from aorms_ai.training.tokenizer import CharTokenizer
 
     tokenizer = CharTokenizer()
     config = TrainingConfig(
@@ -64,14 +64,25 @@ def test_smoke_adapter_merges_to_full_precision(tmp_path: Path) -> None:
     logits = merged(input_ids=torch.ones(1, 4, dtype=torch.long)).logits
     assert torch.isfinite(logits).all()
 
+    from aorms_ai.inference.local_runtime import LocalTransformersRuntime
+
+    runtime = LocalTransformersRuntime(tmp_path / "merged")
+    text = runtime.generate("Grid ", max_new_tokens=2, cancel=None, timeout_s=30)
+    assert isinstance(text, str)
+    version = runtime.model_version()
+    assert version["offline"] is True
+    assert version["artifact_type"] == "merged_full_precision"
+    assert version["olmo_7b_trained"] is False
+    assert version["smoke_test"] is True
+
 
 def test_pruned_mlp_recovery_trains_a_copy(tmp_path: Path) -> None:
     del tmp_path
     pytest.importorskip("torch")
     import torch
 
-    from myna_ai.compression.prune import build_tiny_olmo_mlp, prune_mlp_module
-    from myna_ai.compression.recovery import recover_pruned_mlp
+    from aorms_ai.compression.prune import build_tiny_olmo_mlp, prune_mlp_module
+    from aorms_ai.compression.recovery import recover_pruned_mlp
 
     torch.manual_seed(0)
     original = build_tiny_olmo_mlp()
@@ -94,10 +105,10 @@ def test_recovery_launch_resumes_smoke_training(tmp_path: Path) -> None:
     pytest.importorskip("torch")
     pytest.importorskip("transformers")
     pytest.importorskip("peft")
-    from myna_ai.compression.recovery import launch_recovery_finetune
-    from myna_ai.datasets.prepare import prepare_dataset
-    from myna_ai.training.config import TrainingConfig
-    from myna_ai.training.loop import run_training
+    from aorms_ai.compression.recovery import launch_recovery_finetune
+    from aorms_ai.datasets.prepare import prepare_dataset
+    from aorms_ai.training.config import TrainingConfig
+    from aorms_ai.training.loop import run_training
 
     data_dir = tmp_path / "data"
     prepare_dataset(
@@ -180,3 +191,56 @@ def test_recovery_launch_resumes_smoke_training(tmp_path: Path) -> None:
     assert plan["train_result"]["steps_completed"] == 2
     assert plan["train_result"]["smoke_test"] is True
     assert (tmp_path / "recovery" / "recovery_result.json").is_file()
+
+
+def test_trl_smoke_runs_one_step_without_downloading_olmo(tmp_path: Path) -> None:
+    pytest.importorskip("trl")
+    pytest.importorskip("datasets")
+    from aorms_ai.datasets.prepare import prepare_dataset
+    from aorms_ai.training.config import TrainingConfig
+    from aorms_ai.training.loop import run_training
+
+    data_dir = tmp_path / "data"
+    prepare_dataset(
+        adapter_name="synthetic",
+        source=None,
+        output_dir=data_dir,
+        commercial_use=True,
+        acknowledge_noncommercial_licence=False,
+        seed=9,
+        ratios=(1.0, 0.0, 0.0),
+    )
+    output = tmp_path / "trl"
+    result = run_training(
+        TrainingConfig(
+            model_key="smoke-tiny",
+            train_path=data_dir / "train.jsonl",
+            output_dir=output,
+            method="lora",
+            max_seq_length=128,
+            lora_r=4,
+            lora_alpha=8,
+            lora_dropout=0.0,
+            learning_rate=0.02,
+            per_device_batch_size=1,
+            gradient_accumulation_steps=1,
+            max_steps=1,
+            precision="fp32",
+            gradient_checkpointing=False,
+            seed=3,
+            logging_steps=1,
+            save_steps=1,
+            allow_cpu_smoke=True,
+            backend="trl",
+            smoke_n_embd=32,
+            smoke_n_layer=1,
+            smoke_n_head=4,
+        )
+    )
+    assert result["backend"] == "trl"
+    assert result["smoke_test"] is True
+    assert result["olmo_7b_trained"] is False
+    assert result["loss_mask"] == "completion_only_from_first_assistant_span"
+    assert result["examples"] > 0
+    assert (output / "trl_adapter" / "adapter_config.json").is_file()
+    assert (output / "train_result.json").is_file()

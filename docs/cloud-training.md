@@ -8,7 +8,7 @@ The development environment had no CUDA device. Pytest passed on CPU. The smoke 
 
 `allenai/Olmo-3-7B-Instruct` was downloaded to `models/olmo3-7b-instruct`, which git ignores. The snapshot is three safetensors shards, about 14.6 GB of bf16 weights, 7,298,011,136 parameters. `config.json` matches the registry: `Olmo3ForCausalLM`, 32 layers, hidden 4096, intermediate 11008, 32/32 heads, vocab 100278, context 65536, YaRN factor 8 from 8192, sliding window 4096, `use_cache` false. The weights were not loaded for training.
 
-`docker build -t myna-ai:local -f docker/Dockerfile .` completed. The image is about 10 GB and does not contain the checkpoint. It upgrades the base torch 2.5.1 to `2.6.0+cu124` so transformers 5 can import `Olmo3Config`. Running the image command on this CPU host raises `GpuRequiredError` and does not download or train.
+`docker build -t aorms-ai:local -f docker/Dockerfile .` builds the image; this build completed before the rename to AORMS-AI, under the earlier tag. The image is about 10 GB and does not contain the checkpoint. It upgrades the base torch 2.5.1 to `2.6.0+cu124` so transformers 5 can import `Olmo3Config`. Running the image command on this CPU host raises `GpuRequiredError` and does not download or train.
 
 ## Hardware
 
@@ -24,16 +24,16 @@ If CUDA is missing, or free memory is below the registry threshold, training rai
 ## One-time setup on the GPU host
 
 ```bash
-export MYNA_OUTPUT_DIR=/persistent/myna/outputs
-export MYNA_MODEL_DIR=/persistent/myna/models/olmo3-7b-instruct
-export MYNA_TRAIN_PATH=/persistent/myna/train.jsonl
-export MYNA_VALIDATION_PATH=/persistent/myna/validation.jsonl
+export AORMS_OUTPUT_DIR=/persistent/aorms/outputs
+export AORMS_MODEL_DIR=/persistent/aorms/models/olmo3-7b-instruct
+export AORMS_TRAIN_PATH=/persistent/aorms/train.jsonl
+export AORMS_VALIDATION_PATH=/persistent/aorms/validation.jsonl
 # optional, for higher Hub rate limits; never commit this
 export HF_TOKEN=...
 
 bash scripts/cloud/setup.sh
-python scripts/download_model.py --model-key olmo3-7b-instruct --destination "$MYNA_MODEL_DIR"
-python scripts/download_model.py --execute --model-key olmo3-7b-instruct --destination "$MYNA_MODEL_DIR"
+python scripts/download_model.py --model-key olmo3-7b-instruct --destination "$AORMS_MODEL_DIR"
+python scripts/download_model.py --execute --model-key olmo3-7b-instruct --destination "$AORMS_MODEL_DIR"
 ```
 
 QLoRA also needs bitsandbytes:
@@ -42,7 +42,7 @@ QLoRA also needs bitsandbytes:
 python -m pip install -e ".[quant]"
 ```
 
-Edit the training YAML so `model_path` points at `$MYNA_MODEL_DIR`, or pass a local snapshot. `local_files_only` stays true so a missing download fails closed.
+Edit the training YAML so `model_path` points at `$AORMS_MODEL_DIR`, or pass a local snapshot. `local_files_only` stays true so a missing download fails closed.
 
 ## Launch
 
@@ -55,10 +55,10 @@ Resume, using the absolute step count:
 ```bash
 python scripts/train.py \
   --config configs/training/olmo3_7b_qlora.yaml \
-  --resume-from-checkpoint "$MYNA_OUTPUT_DIR/checkpoint-50"
+  --resume-from-checkpoint "$AORMS_OUTPUT_DIR/checkpoint-50"
 ```
 
-Checkpoints land in `MYNA_OUTPUT_DIR`. Copy the adapter directory off the GPU disk before you terminate the machine. The original base weights stay in the model directory for rollback.
+Checkpoints land in `AORMS_OUTPUT_DIR`. Copy the adapter directory off the GPU disk before you terminate the machine. The original base weights stay in the model directory for rollback.
 
 TRL, if you want that backend instead of the native loop:
 

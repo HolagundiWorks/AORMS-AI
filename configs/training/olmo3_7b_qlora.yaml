@@ -3,9 +3,9 @@
 # that has at least 16 GB free. A 24 GB NVIDIA GPU is the practical default
 # at sequence length 2048 with batch size 1.
 model_key: olmo3-7b-instruct
-train_path: ${MYNA_TRAIN_PATH}
-validation_path: ${MYNA_VALIDATION_PATH}
-output_dir: ${MYNA_OUTPUT_DIR}
+train_path: ${AORMS_TRAIN_PATH}
+validation_path: ${AORMS_VALIDATION_PATH}
+output_dir: ${AORMS_OUTPUT_DIR}
 method: qlora
 max_seq_length: 2048
 lora_r: 16

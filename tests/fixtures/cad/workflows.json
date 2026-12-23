@@ -28,7 +28,7 @@
     "software_slug": "solidworks",
     "domain": "Mechanical",
     "task": "Model a bracket.",
-    "description": "This software slug is outside the default Myna selection.",
+    "description": "This software slug is outside the default AORMS selection.",
     "deliverables": "[]",
     "duration_hours": 0.1,
     "platform": "windows",
